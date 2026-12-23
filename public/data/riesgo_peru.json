@@ -1,5 +1,5 @@
 {
-  "actualizado": "22 dic 2026, 11:15 a. m.",
+  "actualizado": "22/12/2026 22:48",
   "distritos": {
     "150115": {
       "nombre": "La Victoria",
@@ -7,14 +7,19 @@
       "departamento": "Lima",
       "lat": -12.0653,
       "lon": -77.0311,
-      "vecinos": ["Lima", "Jesús María", "Lince", "San Borja", "San Isidro"],
-      "nivel": "precaucion",
-      "titulo": "Precaución Activa",
-      "resumen": "Se registran casos en tu distrito o distritos vecinos. Refuerza tus cuidados hoy.",
+      "vecinos": [
+        "Lima",
+        "Jesús María",
+        "Lince",
+        "San Isidro"
+      ],
+      "nivel": "bajo",
+      "titulo": "Riesgo Bajo",
+      "resumen": "Nivel bajo en tu zona, con leve movimiento reciente. Mantén prevención básica.",
       "acciones": [
-        "Aplica repelente en brazos y piernas durante el día, especialmente mañana y tarde.",
-        "Elimina hoy cualquier objeto con agua estancada en patios, techos o balcones.",
-        "Si tienes fiebre, dolor detrás de los ojos o dolor abdominal, no te automediques."
+        "Mantén tapados los recipientes donde almacenas agua en casa.",
+        "Usa repelente si visitas parques, zonas húmedas o áreas abiertas.",
+        "Revisa cada semana floreros, bandejas de macetas y bebederos de mascotas."
       ]
     },
     "150113": {
@@ -23,14 +28,18 @@
       "departamento": "Lima",
       "lat": -12.0757,
       "lon": -77.0497,
-      "vecinos": ["Lima", "Breña", "La Victoria", "Lince", "Pueblo Libre"],
-      "nivel": "precaucion",
-      "titulo": "Precaución Activa",
-      "resumen": "Casos activos en el entorno, aunque con tendencia a estabilizarse.",
+      "vecinos": [
+        "Lima",
+        "La Victoria",
+        "Lince"
+      ],
+      "nivel": "bajo",
+      "titulo": "Riesgo Bajo",
+      "resumen": "Nivel bajo en tu zona, con leve movimiento reciente. Mantén prevención básica.",
       "acciones": [
-        "Aplica repelente en brazos y piernas durante el día, especialmente mañana y tarde.",
-        "Elimina hoy cualquier objeto con agua estancada en patios, techos o balcones.",
-        "Si tienes fiebre, dolor detrás de los ojos o dolor abdominal, no te automediques."
+        "Mantén tapados los recipientes donde almacenas agua en casa.",
+        "Usa repelente si visitas parques, zonas húmedas o áreas abiertas.",
+        "Revisa cada semana floreros, bandejas de macetas y bebederos de mascotas."
       ]
     },
     "150116": {
@@ -39,14 +48,18 @@
       "departamento": "Lima",
       "lat": -12.0836,
       "lon": -77.0361,
-      "vecinos": ["Jesús María", "La Victoria", "San Isidro"],
-      "nivel": "precaucion",
-      "titulo": "Precaución Activa",
-      "resumen": "Se registran casos en tu distrito o distritos vecinos. Refuerza tus cuidados hoy.",
+      "vecinos": [
+        "Jesús María",
+        "La Victoria",
+        "San Isidro"
+      ],
+      "nivel": "bajo",
+      "titulo": "Riesgo Bajo",
+      "resumen": "Nivel bajo en tu zona, con leve movimiento reciente. Mantén prevención básica.",
       "acciones": [
-        "Aplica repelente en brazos y piernas durante el día, especialmente mañana y tarde.",
-        "Elimina hoy cualquier objeto con agua estancada en patios, techos o balcones.",
-        "Si tienes fiebre, dolor detrás de los ojos o dolor abdominal, no te automediques."
+        "Mantén tapados los recipientes donde almacenas agua en casa.",
+        "Usa repelente si visitas parques, zonas húmedas o áreas abiertas.",
+        "Revisa cada semana floreros, bandejas de macetas y bebederos de mascotas."
       ]
     },
     "150101": {
@@ -55,14 +68,17 @@
       "departamento": "Lima",
       "lat": -12.0464,
       "lon": -77.0428,
-      "vecinos": ["Breña", "Jesús María", "La Victoria", "Rímac"],
-      "nivel": "precaucion",
-      "titulo": "Precaución Activa",
-      "resumen": "Se registran casos en tu distrito o distritos vecinos. Refuerza tus cuidados hoy.",
+      "vecinos": [
+        "Jesús María",
+        "La Victoria"
+      ],
+      "nivel": "bajo",
+      "titulo": "Riesgo Bajo",
+      "resumen": "Nivel bajo en tu zona, con leve movimiento reciente. Mantén prevención básica.",
       "acciones": [
-        "Aplica repelente en brazos y piernas durante el día, especialmente mañana y tarde.",
-        "Elimina hoy cualquier objeto con agua estancada en patios, techos o balcones.",
-        "Si tienes fiebre, dolor detrás de los ojos o dolor abdominal, no te automediques."
+        "Mantén tapados los recipientes donde almacenas agua en casa.",
+        "Usa repelente si visitas parques, zonas húmedas o áreas abiertas.",
+        "Revisa cada semana floreros, bandejas de macetas y bebederos de mascotas."
       ]
     },
     "150131": {
@@ -71,7 +87,10 @@
       "departamento": "Lima",
       "lat": -12.0972,
       "lon": -77.0364,
-      "vecinos": ["La Victoria", "Lince", "Miraflores", "San Borja"],
+      "vecinos": [
+        "La Victoria",
+        "Lince"
+      ],
       "nivel": "bajo",
       "titulo": "Riesgo Bajo",
       "resumen": "Situación controlada en tu distrito y zonas cercanas.",
@@ -87,14 +106,16 @@
       "departamento": "Lima",
       "lat": -12.0022,
       "lon": -77.0067,
-      "vecinos": ["Lima", "Comas", "El Agustino"],
-      "nivel": "alerta",
-      "titulo": "Alerta Alta",
-      "resumen": "Transmisión activa en tu zona y alrededores. Extrema las medidas de protección.",
+      "vecinos": [
+        "Lima"
+      ],
+      "nivel": "bajo",
+      "titulo": "Riesgo Bajo",
+      "resumen": "Nivel bajo en tu zona, con leve movimiento reciente. Mantén prevención básica.",
       "acciones": [
-        "Usa repelente cada 4 horas y ropa ligera que cubra brazos y piernas.",
-        "Revisa y escobilla hoy todos los depósitos de agua de tu vivienda.",
-        "Ante fiebre, dolor abdominal intenso o vómitos, acude de inmediato al centro de salud."
+        "Mantén tapados los recipientes donde almacenas agua en casa.",
+        "Usa repelente si visitas parques, zonas húmedas o áreas abiertas.",
+        "Revisa cada semana floreros, bandejas de macetas y bebederos de mascotas."
       ]
     },
     "130101": {
@@ -103,14 +124,14 @@
       "departamento": "La Libertad",
       "lat": -8.1116,
       "lon": -79.0287,
-      "vecinos": ["El Porvenir", "Florencia de Mora", "Víctor Larco Herrera"],
-      "nivel": "alerta",
-      "titulo": "Alerta Alta",
-      "resumen": "Transmisión activa en tu zona y alrededores. Extrema las medidas de protección.",
+      "vecinos": [],
+      "nivel": "precaucion",
+      "titulo": "Precaución Activa",
+      "resumen": "Se registran casos en tu distrito o distritos vecinos. Refuerza tus cuidados hoy.",
       "acciones": [
-        "Usa repelente cada 4 horas y ropa ligera que cubra brazos y piernas.",
-        "Revisa y escobilla hoy todos los depósitos de agua de tu vivienda.",
-        "Ante fiebre, dolor abdominal intenso o vómitos, acude de inmediato al centro de salud."
+        "Aplica repelente en brazos y piernas durante el día, especialmente mañana y tarde.",
+        "Elimina hoy cualquier objeto con agua estancada en patios, techos o balcones.",
+        "Si tienes fiebre, dolor detrás de los ojos o dolor abdominal, no te automediques."
       ]
     },
     "250101": {
@@ -119,7 +140,7 @@
       "departamento": "Ucayali",
       "lat": -8.3791,
       "lon": -74.5539,
-      "vecinos": ["Yarinacocha", "Manantay"],
+      "vecinos": [],
       "nivel": "alerta",
       "titulo": "Alerta Alta",
       "resumen": "Transmisión activa en tu zona y alrededores. Extrema las medidas de protección.",
@@ -135,7 +156,7 @@
       "departamento": "Piura",
       "lat": -5.1945,
       "lon": -80.6328,
-      "vecinos": ["Castilla", "Veintiséis de Octubre"],
+      "vecinos": [],
       "nivel": "alerta",
       "titulo": "Alerta Alta",
       "resumen": "Transmisión activa en tu zona y alrededores. Extrema las medidas de protección.",
@@ -151,7 +172,7 @@
       "departamento": "Loreto",
       "lat": -3.7437,
       "lon": -73.2516,
-      "vecinos": ["Punchana", "San Juan Bautista"],
+      "vecinos": [],
       "nivel": "alerta",
       "titulo": "Alerta Alta",
       "resumen": "Transmisión activa en tu zona y alrededores. Extrema las medidas de protección.",

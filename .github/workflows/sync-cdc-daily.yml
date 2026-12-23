@@ -1,0 +1,48 @@
+name: Pulso Diario CDC Peru (Corte 08:00 AM)
+
+on:
+  schedule:
+    # Lunes a Viernes: 11:15 AM (16:15 UTC) y respaldo 02:00 PM (19:00 UTC) hora Lima
+    - cron: '15 16 * * 1-5'
+    - cron: '0 19 * * 1-5'
+  workflow_dispatch:
+
+jobs:
+  update-cdc-pulse:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias
+        run: pip install -r engine/requirements.txt
+
+      - name: Ejecutar motor epidemiologico (Nowcasting + Vecindad)
+        run: |
+          python engine/fetch_cdc_daily.py
+          python engine/build_national_risk.py
+
+      - name: Validar integridad del JSON antes de publicar
+        run: |
+          python -c "
+          import json
+          with open('public/data/riesgo_peru.json', 'r', encoding='utf-8') as f:
+              data = json.load(f)
+          assert 'distritos' in data and len(data['distritos']) > 0, 'JSON sin distritos'
+          assert 'actualizado' in data, 'Falta fecha de corte'
+          print('Validacion OK:', len(data['distritos']), 'distritos procesados.')
+          "
+
+      - name: Publicar pulso diario
+        run: |
+          git config user.name "AlertaSaludBot"
+          git config user.email "bot@alertasaludperu.pe"
+          git add engine/cache/ public/data/riesgo_peru.json
+          git diff --staged --quiet || (git commit -m "chore(cdc): pulso diario 08AM $(date -u +'%Y-%m-%d %H:%M UTC')" && git pull --rebase origin ${{ github.ref_name }} && git push)

@@ -1,0 +1,36 @@
+name: Base Semanal Datos Abiertos MINSA
+
+on:
+  schedule:
+    # Martes y Viernes a las 09:00 AM hora Lima (14:00 UTC)
+    - cron: '0 14 * * 2,5'
+  workflow_dispatch:
+
+jobs:
+  update-minsa-base:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias
+        run: pip install -r engine/requirements.txt
+
+      - name: Procesar linea base semanal MINSA
+        run: |
+          python engine/fetch_minsa_weekly.py
+          python engine/build_national_risk.py
+
+      - name: Publicar actualizacion semanal
+        run: |
+          git config user.name "AlertaSaludBot"
+          git config user.email "bot@alertasaludperu.pe"
+          git add engine/cache/ public/data/riesgo_peru.json
+          git diff --staged --quiet || (git commit -m "chore(minsa): actualizacion semanal Canal Endemico $(date -u +'%Y-%m-%d')" && git pull --rebase origin ${{ github.ref_name }} && git push)

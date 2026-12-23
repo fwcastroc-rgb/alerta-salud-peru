@@ -61,7 +61,7 @@ function updateUIForPoint(lat, lon, forcedUbigeo = null) {
   const card = document.getElementById('statusCard');
   card.className = `status-card ${d.nivel}`;
 
-  const vecinosTexto = d.vecinos && d.vecinos.length ? d.vecinos.join(', ') : 'Zona colindante';
+  const vecinosTexto = d.vecinos && d.vecinos.length ? d.vecinos.join(', ') : 'Distritos colindantes inmediatos';
   document.getElementById('neighborsInfo').innerHTML = `<strong>Ámbito vecinal evaluado:</strong> ${vecinosTexto}`;
 
   const actionsList = document.getElementById('actionsList');
@@ -92,17 +92,21 @@ function updateUIForPoint(lat, lon, forcedUbigeo = null) {
 }
 
 function locateUser() {
+  const fallback = riskData.distritos['150115'] || Object.values(riskData.distritos)[0];
   if (!navigator.geolocation) {
-    const def = riskData.distritos['150115'];
-    updateUIForPoint(def.lat, def.lon, '150115');
+    updateUIForPoint(fallback.lat, fallback.lon, '150115');
     return;
   }
   navigator.geolocation.getCurrentPosition(
-    (pos) => updateUIForPoint(pos.coords.latitude, pos.coords.longitude),
-    () => {
-      const def = riskData.distritos['150115'];
-      updateUIForPoint(def.lat, def.lon, '150115');
+    (pos) => {
+      // Si la precisión es mayor a 15 km (típico de IP en PC), usar Lima como referencia inicial
+      if (pos.coords.accuracy > 15000) {
+        updateUIForPoint(fallback.lat, fallback.lon, '150115');
+      } else {
+        updateUIForPoint(pos.coords.latitude, pos.coords.longitude);
+      }
     },
+    () => updateUIForPoint(fallback.lat, fallback.lon, '150115'),
     { enableHighAccuracy: true, timeout: 7000 }
   );
 }
@@ -126,8 +130,9 @@ async function loadDatasets() {
 async function initApp() {
   await loadDatasets();
 
-  map = L.map('map', { zoomControl: false }).setView([-12.0653, -77.0311], 13);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+  map = L.map('map', { zoomControl: false }).setView([-12.0653, -77.0311], 14);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
     attribution: '&copy; OpenStreetMap'
   }).addTo(map);
 

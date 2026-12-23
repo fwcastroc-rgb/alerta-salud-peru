@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f3d3e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Alerta Salud Perú</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <style>
+    :root {
+      --primary: #0f3d3e;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --bajo-bg: #ecfdf5;
+      --bajo-border: #10b981;
+      --bajo-text: #065f46;
+      --prec-bg: #fffbeb;
+      --prec-border: #f59e0b;
+      --prec-text: #92400e;
+      --alerta-bg: #fef2f2;
+      --alerta-border: #ef4444;
+      --alerta-text: #991b1b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 28px; }
+    header {
+      background: var(--primary); color: #fff; padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px; background: #10b981;
+      display: grid; place-items: center; font-weight: 800; color: #0f3d3e; font-size: 18px;
+    }
+    .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
+    .brand span { font-size: 11px; color: #cbd5e1; display: block; }
+    .gps-btn {
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+      color: #fff; padding: 6px 10px; border-radius: 8px; font-size: 12px; cursor: pointer;
+    }
+    main { max-width: 540px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+    .search-bar { display: flex; gap: 8px; }
+    .search-bar select {
+      flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid #cbd5e1;
+      background: #fff; font-size: 14px; color: var(--text);
+    }
+    .status-card {
+      border-radius: 16px; padding: 16px; border: 2px solid var(--prec-border);
+      background: var(--prec-bg); transition: all 0.25s ease;
+    }
+    .status-card.bajo { background: var(--bajo-bg); border-color: var(--bajo-border); color: var(--bajo-text); }
+    .status-card.precaucion { background: var(--prec-bg); border-color: var(--prec-border); color: var(--prec-text); }
+    .status-card.alerta { background: var(--alerta-bg); border-color: var(--alerta-border); color: var(--alerta-text); }
+    .status-badge {
+      display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.6px; padding: 4px 10px; border-radius: 99px; background: rgba(255,255,255,0.75);
+      margin-bottom: 8px;
+    }
+    .status-title { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+    .status-desc { font-size: 14px; line-height: 1.45; }
+    .map-card {
+      background: var(--card); border-radius: 16px; overflow: hidden;
+      border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    }
+    .map-header {
+      padding: 10px 14px; font-size: 12px; color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9;
+    }
+    #map { height: 230px; width: 100%; z-index: 1; }
+    .neighbors-bar {
+      padding: 10px 14px; font-size: 12px; background: #f8fafc; color: #334155;
+      border-top: 1px solid #f1f5f9;
+    }
+    .card {
+      background: var(--card); border-radius: 16px; padding: 16px;
+      border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    }
+    .card h2 { font-size: 15px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+    .action-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .action-list li {
+      display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; line-height: 1.4;
+      background: #f8fafc; padding: 10px 12px; border-radius: 10px;
+    }
+    .action-num {
+      min-width: 22px; height: 22px; border-radius: 50%; background: var(--primary);
+      color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center;
+    }
+    .eess-box { display: flex; flex-direction: column; gap: 10px; }
+    .eess-info { font-size: 13.5px; line-height: 1.4; }
+    .eess-btns { display: flex; gap: 8px; }
+    .btn-primary {
+      flex: 1; background: var(--primary); color: #fff; text-decoration: none;
+      text-align: center; padding: 12px; border-radius: 12px; font-size: 13.5px; font-weight: 600;
+    }
+    .btn-secondary {
+      background: #e2e8f0; color: #0f172a; text-decoration: none;
+      padding: 12px 14px; border-radius: 12px; font-size: 13.5px; font-weight: 600;
+    }
+    #installBanner {
+      position: fixed; bottom: 14px; left: 14px; right: 14px; max-width: 512px; margin: 0 auto;
+      background: #0f172a; color: #fff; padding: 12px 14px; border-radius: 12px;
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      z-index: 2000; box-shadow: 0 8px 20px rgba(0,0,0,0.25); font-size: 13px;
+    }
+    #installBanner button {
+      background: #10b981; color: #0f3d3e; border: none; padding: 7px 12px;
+      border-radius: 8px; font-weight: 700; cursor: pointer;
+    }
+    footer {
+      max-width: 540px; margin: 18px auto 0; padding: 0 16px;
+      text-align: center; font-size: 11.5px; color: var(--muted); line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-icon">+</div>
+      <div>
+        <h1>Alerta Salud Perú</h1>
+        <span id="lastUpdated">Actualizando información...</span>
+      </div>
+    </div>
+    <button class="gps-btn" id="btnMyLocation">Mi ubicación</button>
+  </header>
+
+  <main>
+    <div class="search-bar">
+      <select id="districtSelector" aria-label="Seleccionar distrito"></select>
+    </div>
+
+    <section id="statusCard" class="status-card precaucion">
+      <span class="status-badge" id="locationLabel">Detectando zona...</span>
+      <div class="status-title" id="statusTitle">Cargando estado...</div>
+      <p class="status-desc" id="statusDesc">Analizando situación en tu punto y distritos cercanos.</p>
+    </section>
+
+    <section class="map-card">
+      <div class="map-header">
+        <span>Punto activo y ámbito de alcance</span>
+        <span>Toca el mapa para explorar</span>
+      </div>
+      <div id="map"></div>
+      <div class="neighbors-bar" id="neighborsInfo">Distritos vecinos en alcance: calculando...</div>
+    </section>
+
+    <section class="card">
+      <h2>Qué hacer hoy en esta zona</h2>
+      <ul class="action-list" id="actionsList"></ul>
+    </section>
+
+    <section class="card eess-box">
+      <h2>Establecimiento de salud más cercano</h2>
+      <div class="eess-info" id="eessInfo">Buscando centro de salud cercano a tu punto...</div>
+      <div class="eess-btns">
+        <a id="eessMapLink" class="btn-primary" href="#" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="btn-secondary" href="tel:113">Línea 113</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="installBanner">
+    <span>Instala <strong>Alerta Salud Perú</strong> para acceso directo</span>
+    <button id="btnInstallApp">Instalar</button>
+  </div>
+
+  <footer>
+    Basado en Datos Abiertos del MINSA y reportes epidemiológicos del CDC Perú. Herramienta informativa ciudadana; no reemplaza la evaluación médica presencial.
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="/app.js"></script>
+</body>
+</html>

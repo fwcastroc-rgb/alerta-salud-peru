@@ -1,0 +1,165 @@
+{
+  "actualizado": "22 dic 2026, 11:15 a. m.",
+  "distritos": {
+    "150115": {
+      "nombre": "La Victoria",
+      "provincia": "Lima",
+      "departamento": "Lima",
+      "lat": -12.0653,
+      "lon": -77.0311,
+      "vecinos": ["Lima", "Jesús María", "Lince", "San Borja", "San Isidro"],
+      "nivel": "precaucion",
+      "titulo": "Precaución Activa",
+      "resumen": "Se registran casos en tu distrito o distritos vecinos. Refuerza tus cuidados hoy.",
+      "acciones": [
+        "Aplica repelente en brazos y piernas durante el día, especialmente mañana y tarde.",
+        "Elimina hoy cualquier objeto con agua estancada en patios, techos o balcones.",
+        "Si tienes fiebre, dolor detrás de los ojos o dolor abdominal, no te automediques."
+      ]
+    },
+    "150113": {
+      "nombre": "Jesús María",
+      "provincia": "Lima",
+      "departamento": "Lima",
+      "lat": -12.0757,
+      "lon": -77.0497,
+      "vecinos": ["Lima", "Breña", "La Victoria", "Lince", "Pueblo Libre"],
+      "nivel": "precaucion",
+      "titulo": "Precaución Activa",
+      "resumen": "Casos activos en el entorno, aunque con tendencia a estabilizarse.",
+      "acciones": [
+        "Aplica repelente en brazos y piernas durante el día, especialmente mañana y tarde.",
+        "Elimina hoy cualquier objeto con agua estancada en patios, techos o balcones.",
+        "Si tienes fiebre, dolor detrás de los ojos o dolor abdominal, no te automediques."
+      ]
+    },
+    "150116": {
+      "nombre": "Lince",
+      "provincia": "Lima",
+      "departamento": "Lima",
+      "lat": -12.0836,
+      "lon": -77.0361,
+      "vecinos": ["Jesús María", "La Victoria", "San Isidro"],
+      "nivel": "precaucion",
+      "titulo": "Precaución Activa",
+      "resumen": "Se registran casos en tu distrito o distritos vecinos. Refuerza tus cuidados hoy.",
+      "acciones": [
+        "Aplica repelente en brazos y piernas durante el día, especialmente mañana y tarde.",
+        "Elimina hoy cualquier objeto con agua estancada en patios, techos o balcones.",
+        "Si tienes fiebre, dolor detrás de los ojos o dolor abdominal, no te automediques."
+      ]
+    },
+    "150101": {
+      "nombre": "Lima",
+      "provincia": "Lima",
+      "departamento": "Lima",
+      "lat": -12.0464,
+      "lon": -77.0428,
+      "vecinos": ["Breña", "Jesús María", "La Victoria", "Rímac"],
+      "nivel": "precaucion",
+      "titulo": "Precaución Activa",
+      "resumen": "Se registran casos en tu distrito o distritos vecinos. Refuerza tus cuidados hoy.",
+      "acciones": [
+        "Aplica repelente en brazos y piernas durante el día, especialmente mañana y tarde.",
+        "Elimina hoy cualquier objeto con agua estancada en patios, techos o balcones.",
+        "Si tienes fiebre, dolor detrás de los ojos o dolor abdominal, no te automediques."
+      ]
+    },
+    "150131": {
+      "nombre": "San Isidro",
+      "provincia": "Lima",
+      "departamento": "Lima",
+      "lat": -12.0972,
+      "lon": -77.0364,
+      "vecinos": ["La Victoria", "Lince", "Miraflores", "San Borja"],
+      "nivel": "bajo",
+      "titulo": "Riesgo Bajo",
+      "resumen": "Situación controlada en tu distrito y zonas cercanas.",
+      "acciones": [
+        "Mantén tapados los recipientes donde almacenas agua en casa.",
+        "Usa repelente si visitas parques, zonas húmedas o áreas abiertas.",
+        "Revisa cada semana floreros, bandejas de macetas y bebederos de mascotas."
+      ]
+    },
+    "150132": {
+      "nombre": "San Juan de Lurigancho",
+      "provincia": "Lima",
+      "departamento": "Lima",
+      "lat": -12.0022,
+      "lon": -77.0067,
+      "vecinos": ["Lima", "Comas", "El Agustino"],
+      "nivel": "alerta",
+      "titulo": "Alerta Alta",
+      "resumen": "Transmisión activa en tu zona y alrededores. Extrema las medidas de protección.",
+      "acciones": [
+        "Usa repelente cada 4 horas y ropa ligera que cubra brazos y piernas.",
+        "Revisa y escobilla hoy todos los depósitos de agua de tu vivienda.",
+        "Ante fiebre, dolor abdominal intenso o vómitos, acude de inmediato al centro de salud."
+      ]
+    },
+    "130101": {
+      "nombre": "Trujillo",
+      "provincia": "Trujillo",
+      "departamento": "La Libertad",
+      "lat": -8.1116,
+      "lon": -79.0287,
+      "vecinos": ["El Porvenir", "Florencia de Mora", "Víctor Larco Herrera"],
+      "nivel": "alerta",
+      "titulo": "Alerta Alta",
+      "resumen": "Transmisión activa en tu zona y alrededores. Extrema las medidas de protección.",
+      "acciones": [
+        "Usa repelente cada 4 horas y ropa ligera que cubra brazos y piernas.",
+        "Revisa y escobilla hoy todos los depósitos de agua de tu vivienda.",
+        "Ante fiebre, dolor abdominal intenso o vómitos, acude de inmediato al centro de salud."
+      ]
+    },
+    "250101": {
+      "nombre": "Callería",
+      "provincia": "Coronel Portillo",
+      "departamento": "Ucayali",
+      "lat": -8.3791,
+      "lon": -74.5539,
+      "vecinos": ["Yarinacocha", "Manantay"],
+      "nivel": "alerta",
+      "titulo": "Alerta Alta",
+      "resumen": "Transmisión activa en tu zona y alrededores. Extrema las medidas de protección.",
+      "acciones": [
+        "Usa repelente cada 4 horas y ropa ligera que cubra brazos y piernas.",
+        "Revisa y escobilla hoy todos los depósitos de agua de tu vivienda.",
+        "Ante fiebre, dolor abdominal intenso o vómitos, acude de inmediato al centro de salud."
+      ]
+    },
+    "200101": {
+      "nombre": "Piura",
+      "provincia": "Piura",
+      "departamento": "Piura",
+      "lat": -5.1945,
+      "lon": -80.6328,
+      "vecinos": ["Castilla", "Veintiséis de Octubre"],
+      "nivel": "alerta",
+      "titulo": "Alerta Alta",
+      "resumen": "Transmisión activa en tu zona y alrededores. Extrema las medidas de protección.",
+      "acciones": [
+        "Usa repelente cada 4 horas y ropa ligera que cubra brazos y piernas.",
+        "Revisa y escobilla hoy todos los depósitos de agua de tu vivienda.",
+        "Ante fiebre, dolor abdominal intenso o vómitos, acude de inmediato al centro de salud."
+      ]
+    },
+    "160101": {
+      "nombre": "Iquitos",
+      "provincia": "Maynas",
+      "departamento": "Loreto",
+      "lat": -3.7437,
+      "lon": -73.2516,
+      "vecinos": ["Punchana", "San Juan Bautista"],
+      "nivel": "alerta",
+      "titulo": "Alerta Alta",
+      "resumen": "Transmisión activa en tu zona y alrededores. Extrema las medidas de protección.",
+      "acciones": [
+        "Usa repelente cada 4 horas y ropa ligera que cubra brazos y piernas.",
+        "Revisa y escobilla hoy todos los depósitos de agua de tu vivienda.",
+        "Ante fiebre, dolor abdominal intenso o vómitos, acude de inmediato al centro de salud."
+      ]
+    }
+  }
+}

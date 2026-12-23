@@ -1,0 +1,9 @@
+[
+  { "nombre": "Centro de Salud Max Arias Schreiber", "categoria": "I-3", "direccion": "Jr. Raymondi 220, La Victoria", "lat": -12.0631, "lon": -77.0289 },
+  { "nombre": "Centro de Salud El Porvenir", "categoria": "I-3", "direccion": "Jr. Sebastián Barranca 977, La Victoria", "lat": -12.0714, "lon": -77.0195 },
+  { "nombre": "Centro de Salud Jesús María", "categoria": "I-3", "direccion": "Av. Arnaldo Márquez 1750, Jesús María", "lat": -12.0768, "lon": -77.0485 },
+  { "nombre": "Centro de Salud Lince", "categoria": "I-3", "direccion": "Jr. Manuel Candamo 495, Lince", "lat": -12.0842, "lon": -77.0352 },
+  { "nombre": "Centro de Salud San Fernando", "categoria": "I-3", "direccion": "Av. Wiesse, San Juan de Lurigancho", "lat": -11.9985, "lon": -77.0082 },
+  { "nombre": "Hospital Belén de Trujillo", "categoria": "II-2", "direccion": "Jr. Bolívar 350, Trujillo", "lat": -8.1132, "lon": -79.0271 },
+  { "nombre": "Centro de Salud San Fernando Pucallpa", "categoria": "I-3", "direccion": "Jr. Pachacútec, Callería", "lat": -8.3812, "lon": -74.5561 }
+]

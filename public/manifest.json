@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "Alerta Salud Perú",
+  "short_name": "Alerta Salud",
+  "description": "Semáforo sanitario ciudadano georreferenciado por distrito y vecindad en el Perú.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f3d3e",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f3d3e'/%3E%3Cpath d='M256 96l128 56v104c0 88-54 168-128 200-74-32-128-112-128-200V152l128-56z' fill='%2310b981'/%3E%3Cpath d='M236 184h40v52h52v40h-52v52h-40v-52h-52v-40h52v-52z' fill='%23ffffff'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%230f3d3e'/%3E%3Cpath d='M256 96l128 56v104c0 88-54 168-128 200-74-32-128-112-128-200V152l128-56z' fill='%2310b981'/%3E%3Cpath d='M236 184h40v52h52v40h-52v52h-40v-52h-52v-40h52v-52z' fill='%23ffffff'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
